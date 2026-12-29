@@ -1,0 +1,563 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-canvas: #ffffff;
+  --color-surface: #f8f9fa;
+  --color-surface-tonal: #f0f4f9;
+  --color-hairline: #e3e3e3;
+  --color-ink: #1f1f1f;
+  --color-ink-muted: #444746;
+  --color-accent: #0b57d0;
+  --color-accent-hover: #0842a0;
+  --color-accent-soft: #d3e3fd;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+}
+
+.canvas-dot-backdrop {
+  background-color: #f0f4f9;
+  background-image: radial-gradient(#cfd6e2 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Compositor-only 60fps motion utilities */
+@keyframes folio-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-in {
+  opacity: 0;
+  animation: folio-fade-up 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms ease;
+  will-change: transform, opacity;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Scroll-linked feature card motion driven by --card-progress (0..1) */
+.scroll-parallax-frame {
+  transform: translate3d(0, calc((1 - var(--card-progress, 1)) * 18px), 0);
+  will-change: transform;
+}
+
+.scroll-reveal-copy {
+  opacity: calc(0.2 + var(--card-progress, 1) * 0.8);
+  transform: translate3d(0, calc((1 - var(--card-progress, 1)) * 10px), 0);
+  will-change: transform, opacity;
+}
+
+/* Buttery SVG micro-interactions (transform, opacity, stroke-dashoffset, fill/stroke only) */
+.motion-svg-part {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 400ms ease,
+    stroke-dashoffset 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    fill 300ms ease,
+    stroke 300ms ease;
+}
+
+/* Card 1: Scroll Motion Engine */
+.group:hover .svg-block-1 {
+  transform: translate3d(0, -4px, 0);
+  transition-delay: 0ms;
+}
+.group:hover .svg-block-2 {
+  transform: translate3d(0, -4px, 0);
+  transition-delay: 60ms;
+  opacity: 0.9;
+}
+.group:hover .svg-block-3 {
+  transform: translate3d(0, -4px, 0);
+  transition-delay: 120ms;
+  opacity: 0.3;
+}
+.svg-motion-curve {
+  stroke-dashoffset: 0;
+}
+.group:hover .svg-motion-curve {
+  stroke-dashoffset: -16;
+  opacity: 1;
+}
+.group:hover .svg-motion-dot {
+  transform: scale(1.25);
+}
+
+/* Card 2: Design Tokens */
+.group:hover .svg-swatch-1 {
+  transform: scale(1.12);
+  transition-delay: 0ms;
+}
+.group:hover .svg-swatch-2 {
+  transform: scale(1.12);
+  transition-delay: 45ms;
+}
+.group:hover .svg-swatch-3 {
+  transform: scale(1.12);
+  transition-delay: 90ms;
+}
+.group:hover .svg-swatch-4 {
+  transform: scale(1.12);
+  transition-delay: 135ms;
+}
+.group:hover .svg-swatch-5 {
+  transform: scale(1.12);
+  transition-delay: 180ms;
+}
+.group:hover .svg-slider-pill {
+  transform: translate3d(14px, 0, 0);
+  opacity: 1;
+}
+
+/* Card 3: Clean Zero-Bloat Export */
+.group:hover .svg-code-lines {
+  transform: translate3d(4px, 0, 0);
+}
+.group:hover .svg-export-arrow {
+  transform: translate3d(5px, 0, 0);
+}
+.group:hover .svg-export-badge {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  .reveal-up {
+    transition: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  .scroll-parallax-frame,
+  .scroll-reveal-copy {
+    transform: none;
+    opacity: 1;
+    will-change: auto;
+  }
+
+  .motion-svg-part {
+    transition: none;
+    transform: none;
+  }
+
+  .group:hover .motion-svg-part {
+    transform: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Scoped HomePage light/dark theme tokens (isolated from BuilderLayout) */
+[data-home-theme="light"] {
+  --home-bg: #ffffff;
+  --home-nav-scrolled: rgba(255, 255, 255, 0.85);
+  --home-nav-border: #e3e3e3;
+  --home-card: #f0f4f9;
+  --home-card-border: rgba(227, 227, 227, 0.6);
+  --home-card-border-hover: #c2d7fa;
+  --home-ink: #1f1f1f;
+  --home-muted: #444746;
+  --home-accent: #0b57d0;
+  --home-badge-bg: #f8f9fa;
+  --home-badge-border: #e3e3e3;
+  --home-badge-text: #444746;
+  --home-badge-dot: #1a73e8;
+  --home-footer-bg: #f8f9fa;
+  --home-btn-sec-bg: #f0f4f9;
+  --home-btn-sec-hover: #e3e9f2;
+  --home-svg-frame: #ffffff;
+  --home-svg-stroke: #e3e3e3;
+  --home-svg-surface: #f0f4f9;
+  --home-svg-surface-alt: #f8f9fa;
+  --home-svg-accent-soft: #d3e3fd;
+  --home-svg-swatch-dark: #1f1f1f;
+}
+
+[data-home-theme="dark"] {
+  --home-bg: #0b0d11;
+  --home-nav-scrolled: rgba(11, 13, 17, 0.82);
+  --home-nav-border: #1f2430;
+  --home-card: #131720;
+  --home-card-border: #222836;
+  --home-card-border-hover: #3b5b9d;
+  --home-ink: #f1f3f4;
+  --home-muted: #9aa0a6;
+  --home-accent: #8ab4f8;
+  --home-badge-bg: #131720;
+  --home-badge-border: #242a38;
+  --home-badge-text: #c4c7c5;
+  --home-badge-dot: #60a5fa;
+  --home-footer-bg: #0f1218;
+  --home-btn-sec-bg: #131720;
+  --home-btn-sec-hover: #1c2230;
+  --home-svg-frame: #181d28;
+  --home-svg-stroke: #262e3f;
+  --home-svg-surface: #202736;
+  --home-svg-surface-alt: #1b212e;
+  --home-svg-accent-soft: rgba(138, 180, 248, 0.24);
+  --home-svg-swatch-dark: #e8eaed;
+}
+
+.home-theme-transition {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-theme-transition {
+    transition: none;
+  }
+}
+
+/* Signature visual-builder selection frame around "Build" */
+[data-home-theme="light"] {
+  --build-frame-border: #1a73e8;
+  --build-frame-bg: rgba(26, 115, 232, 0.08);
+  --build-frame-bg-hover: rgba(26, 115, 232, 0.14);
+  --build-frame-text: #0b57d0;
+  --build-handle-fill: #ffffff;
+}
+
+[data-home-theme="dark"] {
+  --build-frame-border: #60a5fa;
+  --build-frame-bg: rgba(59, 130, 246, 0.16);
+  --build-frame-bg-hover: rgba(59, 130, 246, 0.24);
+  --build-frame-text: #ffffff;
+  --build-handle-fill: #0b0d11;
+}
+
+[data-home-theme="light"] ::selection {
+  background-color: rgba(26, 115, 232, 0.25);
+}
+
+[data-home-theme="dark"] ::selection {
+  background-color: rgba(96, 165, 250, 0.32);
+}
+
+@keyframes build-frame-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.build-selection-frame {
+  position: relative;
+  display: inline-block;
+  border: 1.5px solid var(--build-frame-border);
+  background-color: var(--build-frame-bg);
+  color: var(--build-frame-text);
+  border-radius: 4px;
+  opacity: 0;
+  animation: build-frame-in 500ms cubic-bezier(0.16, 1, 0.3, 1) 250ms forwards;
+  transition: background-color 250ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.build-selection-frame:hover {
+  background-color: var(--build-frame-bg-hover);
+}
+
+.build-handle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: var(--build-handle-fill);
+  border: 1.5px solid var(--build-frame-border);
+  border-radius: 1px;
+  pointer-events: none;
+  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.build-selection-frame:hover .build-handle {
+  transform: scale(1.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build-selection-frame {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .build-handle {
+    transition: none;
+  }
+
+  .build-selection-frame:hover .build-handle {
+    transform: none;
+  }
+}
+
+/* App-wide Light / Dark theme tokens (synchronized across HomePage & Builder) */
+:root,
+[data-theme="light"] {
+  --app-bg: #ffffff;
+  --app-chrome: #ffffff;
+  --app-sidebar: #f8f9fa;
+  --app-card: #ffffff;
+  --app-subtle: #f0f4f9;
+  --app-border: #e3e3e3;
+  --app-ink: #1f1f1f;
+  --app-muted: #444746;
+  --app-accent: #0b57d0;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --app-bg: #0b0d11;
+  --app-chrome: #0f1218;
+  --app-sidebar: #0f1218;
+  --app-card: #151922;
+  --app-subtle: #131720;
+  --app-border: #1f2430;
+  --app-ink: #f1f3f4;
+  --app-muted: #9aa0a6;
+  --app-accent: #60a5fa;
+  color-scheme: dark;
+}
+
+[data-theme="dark"] body {
+  background-color: #0b0d11;
+  color: #f1f3f4;
+}
+
+[data-theme="dark"] .canvas-dot-backdrop {
+  background-color: #0b0d11;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Builder UI dark mode surface & control adaptation (iframe contents stay untouched) */
+[data-theme="dark"] .builder-shell {
+  background-color: #0b0d11;
+  color: #f1f3f4;
+}
+
+[data-theme="dark"] .builder-shell header,
+[data-theme="dark"] .builder-shell aside {
+  background-color: #0f1218;
+  border-color: #1f2430;
+}
+
+[data-theme="dark"] .builder-shell .sticky {
+  background-color: #0f1218;
+  border-color: #1f2430;
+}
+
+[data-theme="dark"] .builder-shell .bg-white,
+[data-theme="dark"] .builder-shell .bg-white\/60 {
+  background-color: #151922;
+}
+
+[data-theme="dark"] .builder-shell .bg-\[\#f8f9fa\] {
+  background-color: #131720;
+}
+
+[data-theme="dark"] .builder-shell .bg-\[\#f0f4f9\] {
+  background-color: #1a202c;
+}
+
+[data-theme="dark"] .builder-shell .bg-\[\#e9edf4\] {
+  background-color: #0b0d11;
+}
+
+[data-theme="dark"] .builder-shell .bg-\[\#d3e3fd\],
+[data-theme="dark"] .builder-shell .bg-\[\#d3e3fd\]\/60 {
+  background-color: #17253d;
+}
+
+[data-theme="dark"] .builder-shell .border-\[\#e3e3e3\],
+[data-theme="dark"] .builder-shell .border-\[\#e3e3e3\]\/60,
+[data-theme="dark"] .builder-shell .border-\[\#e3e3e3\]\/80 {
+  border-color: #242a38;
+}
+
+[data-theme="dark"] .builder-shell .border-\[\#0b57d0\]\/35,
+[data-theme="dark"] .builder-shell .border-\[\#0b57d0\] {
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+[data-theme="dark"] .builder-shell .bg-\[\#e3e3e3\]\/70,
+[data-theme="dark"] .builder-shell .bg-\[\#e3e3e3\] {
+  background-color: #242a38;
+}
+
+[data-theme="dark"] .builder-shell .text-\[\#1f1f1f\] {
+  color: #f1f3f4;
+}
+
+[data-theme="dark"] .builder-shell .text-\[\#444746\] {
+  color: #9aa0a6;
+}
+
+[data-theme="dark"] .builder-shell .text-\[\#0842a0\],
+[data-theme="dark"] .builder-shell .text-\[\#0b57d0\] {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .builder-shell .hover\:bg-\[\#f0f4f9\]:hover,
+[data-theme="dark"] .builder-shell .hover\:bg-\[\#e3e9f2\]:hover,
+[data-theme="dark"] .builder-shell .hover\:bg-white\/80:hover {
+  background-color: #1e2533;
+}
+
+[data-theme="dark"] .builder-shell .hover\:text-\[\#1f1f1f\]:hover {
+  color: #f1f3f4;
+}
+
+[data-theme="dark"] .builder-shell .hover\:border-\[\#e3e3e3\]:hover {
+  border-color: #343d52;
+}
+
+[data-theme="dark"] .builder-shell input:not([type="color"]):not([type="range"]):not([type="checkbox"]),
+[data-theme="dark"] .builder-shell textarea,
+[data-theme="dark"] .builder-shell select {
+  background-color: #0b0d11;
+  border-color: #283040;
+  color: #f1f3f4;
+}
+
+[data-theme="dark"] .builder-shell input:not([type="color"]):not([type="range"]):not([type="checkbox"]):focus,
+[data-theme="dark"] .builder-shell textarea:focus,
+[data-theme="dark"] .builder-shell select:focus {
+  border-color: #60a5fa;
+  background-color: #131720;
+}
+
+[data-theme="dark"] .builder-shell select option {
+  background-color: #131720;
+  color: #f1f3f4;
+}
+
+[data-theme="dark"] .builder-shell .preview-frame-shell {
+  border-color: #242a38;
+  background-color: #0f1218;
+}
+
+[data-theme="dark"] .builder-shell .dark-code-surface {
+  background-color: #0d1117;
+}
+
+[data-theme="dark"] .builder-shell .dark-code-surface pre,
+[data-theme="dark"] .builder-shell .dark-code-surface code {
+  color: #e6edf3;
+}
+
+[data-theme="dark"] .builder-shell .drop-indicator-line {
+  background-color: #60a5fa;
+}
+
+[data-theme="dark"] .builder-shell .hover\:bg-red-50:hover {
+  background-color: rgba(239, 68, 68, 0.14);
+}
+
+.builder-shell,
+.builder-shell header,
+.builder-shell aside {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .builder-shell,
+  .builder-shell header,
+  .builder-shell aside {
+    transition: none;
+  }
+}
+
+/* Native View Transitions API: crisp 220ms blur-out / blur-in cross-fade */
+::view-transition {
+  background-color: var(--app-bg, #ffffff);
+}
+
+@keyframes vt-blur-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+    filter: blur(4px);
+  }
+}
+
+@keyframes vt-blur-in {
+  from {
+    opacity: 0;
+    transform: scale(1.012);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+::view-transition-old(root) {
+  animation: vt-blur-out 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-blur-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Fallback for browsers without View Transitions API */
+.route-enter-fallback {
+  animation: vt-blur-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  .route-enter-fallback {
+    animation-duration: 0.01ms !important;
+  }
+}
