@@ -343,7 +343,7 @@ export function HomePage({ theme, toggleTheme }: HomePageProps) {
   return (
     <div
       data-home-theme={theme}
-      className="home-theme-transition min-h-screen bg-[var(--home-bg)] text-[var(--home-ink)]"
+      className="home-theme-transition flex min-h-dvh flex-col bg-[var(--home-bg)] text-[var(--home-ink)]"
     >
       {/* Top bar */}
       <header
@@ -392,7 +392,7 @@ export function HomePage({ theme, toggleTheme }: HomePageProps) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 pb-24 pt-20">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-16">
         {/* Hero */}
         <section className="mx-auto max-w-3xl text-center">
           <div
@@ -487,7 +487,7 @@ export function HomePage({ theme, toggleTheme }: HomePageProps) {
         </section>
       </main>
 
-      <footer className="home-theme-transition border-t border-[var(--home-nav-border)] bg-[var(--home-footer-bg)]">
+      <footer className="home-theme-transition mt-auto w-full border-t border-[var(--home-nav-border)] bg-[var(--home-footer-bg)]">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-[var(--home-muted)] sm:flex-row">
           <Logo
             size={20}

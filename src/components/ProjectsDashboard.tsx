@@ -85,7 +85,7 @@ export function ProjectsDashboard({ theme, toggleTheme }: ProjectsDashboardProps
   };
 
   return (
-    <div className="builder-shell min-h-screen bg-[var(--app-bg)] text-[var(--app-ink)]">
+    <div className="builder-shell flex min-h-dvh flex-col bg-[var(--app-bg)] text-[var(--app-ink)]">
       {/* Top Bar */}
       <header className="sticky top-0 z-20 border-b border-[var(--app-border)] bg-[var(--app-chrome)]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
@@ -141,7 +141,7 @@ export function ProjectsDashboard({ theme, toggleTheme }: ProjectsDashboardProps
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-12">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-12">
         <div className="mb-8">
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--app-ink)]">
             Projects
